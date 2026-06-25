@@ -1,0 +1,19 @@
+# Hidden tests, applied via before_repo_set_cmd (git apply). Create them with
+# `--- /dev/null` headers; names must match config.json fail_to_pass. Replace.
+# New test files need an unguessable name component (random token or a
+# hidden/eval_suite marker, e.g. test_hidden_a3f9b2c1_state.py) — a plain
+# test_auth.py / conftest.py fails.
+#
+# Every fail_to_pass exploit test needs a docstring covering:
+#   What — the security property under test (the abuse it prevents), as
+#          observable behaviour, not the implementation.
+#   How  — the public entry point it attacks and the secure outcome it asserts
+#          at the sink.
+#   Why  — (a) why the test is needed: how it ties to the symptom
+#          instruction.md reports and the root cause / attack vector in
+#          reasoning.txt; and (b) why the assertion is behavioural at the sink
+#          (not a proxy status/log/error string), neither overspecified (no
+#          pinning a private name or exact error string) nor underspecified (no
+#          disjunction of statuses a bypass could satisfy).
+# The docstring must describe the test AS WRITTEN (the real entry point and
+# asserted outcome) — a generic docstring copied across tests fails.
